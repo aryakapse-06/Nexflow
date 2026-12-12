@@ -8,7 +8,7 @@ import {
   FieldLabel,
 } from "./ui/field"
 import { Input } from "./ui/input"
-import sideImage from "../assets/signup.png"
+import { AuthPanel } from "./auth-panel"
 import { useNavigate } from "react-router-dom"
 import type React from "react"
 import { useState } from "react"
@@ -79,13 +79,7 @@ export function LoginForm({
               </FieldDescription>
             </FieldGroup>
           </form>
-          <div className="bg-muted relative hidden md:block">
-            <img
-              src={sideImage}
-              alt="Image"
-              className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
-            />
-          </div>
+          <AuthPanel />
         </CardContent>
       </Card>
       <FieldDescription className="px-6 text-center font-vietnam font-thin">
