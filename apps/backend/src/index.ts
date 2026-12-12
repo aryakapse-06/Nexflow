@@ -22,10 +22,8 @@ app.use(cookieParser());
 
 const allowedOrigins = [
     "http://localhost:5173",
-    // "my-domain.com"
-    "https://anflow.aniruddha.xyz",
-    "https://anflow.vercel.app"
-].filter(Boolean);
+    ...(process.env.CLIENT_ORIGINS || "").split(",").map(origin => origin.trim()).filter(Boolean),
+];
 
 app.use(cors({
     credentials: true,
@@ -78,7 +76,7 @@ if (!uri || !JWT_SECRET) {
 }
 
 try {
-    await connectDatabase(uri, process.env.MONGODB_DB || "anflow");
+    await connectDatabase(uri, process.env.MONGODB_DB || "NexFlow");
 } catch {
     throw new Error("Unable to connect to MongoDB or initialize indexes");
 }
