@@ -164,7 +164,7 @@ pnpm dev --filter=backend
 
 ### Code0 and independent verification
 
-The table pairs five review topics for the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) with results from an isolated test run. Specific Code0 suggestions and any changes made in response have yet to be documented.
+The table pairs five review topics for the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) with results from an isolated test run. 
 
 | Development activity | Review question for Code0 | Independent checks and results |
 | --- | --- | --- |
