@@ -160,17 +160,15 @@ pnpm dev --filter=backend
 
 ---
 
-## AI-assisted development
+## Code0 review plan
 
-I used Codex to review how NexFlow handles workflow requests, keyboard input, and execution updates. Comparing the API response with the background execution code clarified an important distinction. A successful request means the server accepted the workflow. The execution history shows whether the run succeeded.
+The following reviews with the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) are pending. The test results below provide a baseline for checking its suggestions.
 
-### Three tasks reviewed with Codex
-
-1. **Check API error handling.** In [the execution controller](apps/backend/src/controller/executionController.ts), a missing workflow ID returns HTTP 400 and an unknown workflow returns HTTP 404. The controller also rejects unsupported actions before creating an execution record.
-2. **Review keyboard access to action cards.** [ActionCard](apps/client/src/components/ActionCard.tsx) attaches a click handler to a [Card](apps/client/src/components/ui/card.tsx) that renders as a div. A native button would let keyboard users focus the action and select it with Enter or Space.
-3. **Trace failure reporting.** The [workflow engine](apps/backend/src/engine/engine.ts) marks the trigger as successful when the first action starts. If Telegram later fails, the controller can mark that same trigger as failed. A useful regression test would check that the failed action and the overall run show failure while the completed trigger stays successful.
-
-These findings came from reading the source code. The keyboard improvement and regression test are proposed follow-ups.
+| Review topic | Question for Code0 | Result from the isolated test run |
+| --- | --- | --- |
+| Registration | How does the API handle a duplicate email? | The first registration returned HTTP 201. Reusing the email returned HTTP 409. |
+| Workflow persistence | How can a test confirm that an edited title was saved? | A separate GET request returned the updated title. |
+| Execution status | How can a test distinguish an accepted request from a completed run? | A trigger-only run returned HTTP 200. A later MongoDB query confirmed `SUCCESS`. |
 
 ---
 
