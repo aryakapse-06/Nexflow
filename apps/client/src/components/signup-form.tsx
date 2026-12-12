@@ -61,7 +61,7 @@ export function SignupForm({
               </div>
             <Field>
               <FieldLabel htmlFor="name">Username</FieldLabel>
-              <Input id="name" name="name" type="text" placeholder="Harkirat" required />
+              <Input id="name" name="name" type="text" placeholder="Arya" required />
               </Field>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>

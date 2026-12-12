@@ -10,6 +10,20 @@ A visual workflow automation platform. Build automations with a drag-and-drop ed
 
 ---
 
+## Application screenshots
+
+### Landing page
+
+![NexFlow landing page with a sample workflow branching from a manual trigger](docs/screenshots/landing.png)
+
+### Create an account
+
+![Sign-up form with username, email and password fields](docs/screenshots/signup.png)
+
+### Dashboard
+
+![New dashboard with tabs for workflows, credentials and executions and a Create Workflow button](docs/screenshots/dashboard.png)
+
 ## Features
 
 - **Visual workflow builder** — Design automations with a node-based editor (React Flow)
