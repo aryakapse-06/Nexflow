@@ -60,19 +60,23 @@ export function DockDemo() {
     };
 
     const SOCIAL = { 
-        GitHub: { name: "GitHub", url: "https://github.com/AniruddhaM18", icon: Icons.github },
-        LinkedIn: { name: "LinkedIn", url: "https://www.linkedin.com/in/aniruddha-m18/", icon: Icons.linkedin },
-        X: { name: "X", url: "https://x.com/Aniruddha18M", icon: Icons.x },
-        Email: { name: "Email", url: "mailto:aniruddhamaradwar9@gmail.com", icon: Icons.email },
+        GitHub: { name: "GitHub", url: import.meta.env.VITE_ARYA_GITHUB_URL, icon: Icons.github },
+        LinkedIn: { name: "LinkedIn", url: import.meta.env.VITE_ARYA_LINKEDIN_URL, icon: Icons.linkedin },
+        X: { name: "X", url: import.meta.env.VITE_ARYA_X_URL, icon: Icons.x },
+        Email: { name: "Email", url: import.meta.env.VITE_ARYA_EMAIL_URL, icon: Icons.email },
     };
 
     return (
         <div className="flex flex-col items-center justify-center">
+            <a className="text-sm font-medium hover:underline" href="mailto:aryakapsee9@gmail.com">
+                aryakapsee9@gmail.com
+            </a>
+            {Object.values(SOCIAL).some(social => social.url) && (
             <TooltipProvider>
                 <Dock direction="middle">
 
                     {/* Social Icons Only */}
-                    {Object.entries(SOCIAL).map(([name, social]) => (
+                    {Object.entries(SOCIAL).filter(([, social]) => social.url).map(([name, social]) => (
                         <DockIcon key={name}>
                             <Tooltip>
                                 <TooltipTrigger asChild>
@@ -98,6 +102,7 @@ export function DockDemo() {
 
                 </Dock>
             </TooltipProvider>
+            )}
         </div>
     );
 }
