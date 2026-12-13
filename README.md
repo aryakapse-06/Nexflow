@@ -162,19 +162,9 @@ pnpm dev --filter=backend
 
 ## AI-assisted development and testing
 
-### Code0 and independent verification
+I used the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) to think through user workflows and identify what to verify. My five review areas were authentication, MongoDB persistence and cleanup, API validation, background execution, and React session handling.
 
-The table pairs five review topics for the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) with results from an isolated test run. 
-
-| Development activity | Review question for Code0 | Independent checks and results |
-| --- | --- | --- |
-| Authentication and validation | How does the API handle duplicate accounts and incorrect passwords? | Registration returned HTTP 201. Reusing the email returned 409, and an incorrect password returned 401. |
-| MongoDB integration | How can we confirm that edits persist and deletion removes related records? | A separate GET request returned the edited workflow title. After deletion, MongoDB contained no remaining workflows or executions in the test database. |
-| API testing | Which invalid inputs should the workflow endpoints reject? | Creating a workflow with an empty request body and starting a run without a workflow ID both returned HTTP 400. |
-| Workflow execution | How can we tell when a background run finishes? | The API returned HTTP 200 when it accepted a trigger-only run. A later MongoDB query confirmed the final status was `SUCCESS`. |
-| React frontend | How should dashboard access change after logout? | In Chrome, signup opened the dashboard. After logout, visiting the dashboard redirected to sign-in. Signing back in restored access to the workflow editor. |
-
-The tests used a temporary MongoDB replica set and dummy credentials. They did not cover live Telegram delivery or external webhook requests.
+[Read my Code0 development notes and test results](./CodeZero-AI-NexFlow.md) for the five questions, independent checks, and outcomes. Live Telegram delivery and external webhook requests remain untested.
 
 ---
 
